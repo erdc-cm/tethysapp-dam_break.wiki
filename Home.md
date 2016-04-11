@@ -6,8 +6,8 @@ The goal of this app is to get you started with some of the concepts of web deve
 
 1. Layout of App
 2. Controller-Template Interaction
-3. Url Maps
-4. Simple GIzmos (Buttons, Sliders, etc...)
+3. Simple GIzmos (Buttons, Sliders, etc...)
+4. Url Maps
 
 ##Intermediate Tutorial:
 
