@@ -30,6 +30,21 @@ d. Start the development server again and browse to the new app:
 e. Create a New Directory in the app project directory (i.e.: tethysapp-dam_break) called "data" and copy the CSV files into it.
 
 ###2. Open in Editor
+There are many very good editors out there and if you have your own preferred version you can feel free to skip this part. In this tutorial we will use Spyder.
+
+To install Syder:
+```
+$ sudo apt-get install spyder
+```
+
+Then, select your working directory by selecting the grey folder in the top right:
+
+![Select working directory in Spyder](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/spyder_select_folder.png)
+
+You can expand the folders to see the app scaffold created:
+
+![App scaffold](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/app_scaffold.png)
+
 ###3. Create a Form on Your Home Page
 
 a. In your templates folder, open *home.html*. Then add this code:
@@ -53,7 +68,7 @@ a. In your templates folder, open *home.html*. Then add this code:
   {% gizmo button submit_button %}
 {% endblock %}
 ```
-b. In your app folder, open *controllers.py*. Then add this code:
+b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
 
 ```python
 from tethys_apps.sdk.gizmos import *
