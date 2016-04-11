@@ -11,6 +11,7 @@ Then, at the end of the file paste:
 ```
 alias t='. /usr/lib/tethys/bin/activate'
 ```
+
 b. Create a new app using the following command:
 ```
         $ t
