@@ -69,7 +69,6 @@ a. In your templates folder, open *home.html*. Then add this code:
 {% endblock %}
 ```
 b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
-
 ```python
 from tethys_apps.sdk.gizmos import *
 
@@ -129,3 +128,4 @@ def home(request):
 
     return render(request, 'dam_break/home.html', context)
 ```
+Notice that there are gizmos. To learn more about gizmos, go to: http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html; and also on your local instance at http://localhost:8000/developer/gizmos.
