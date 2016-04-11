@@ -1,0 +1,25 @@
+Welcome to the tethysapp-dam_break wiki!
+
+The goal of this app is to get you started with some of the concepts of web development inside of Tethys Platform. The tutorial is broken up into separate parts to help introduce the material.
+
+Beginner Tutorial:
+1) Layout of App
+2) Controller-Template Interaction
+3) Url Maps
+4) Simple GIzmos (Buttons, Sliders, etc...)
+
+Intermediate Tutorial:
+1) Advanced Gizmos (Map, Plot, etc ...)
+2) Url Map Revisited - dynamic
+3) Template Revisited (for loop, variables, etc), base.html
+4) Database Interactions
+
+Advanced Tutorial Topic Ideas:
+1) Job Submittal (HTCondor, TethysCompute)
+2) CKAN Interaction
+3) Geoserver/Web Map Interaction
+4) Add Python functions to use in app
+5) Javascript/AJAX
+6) Handoffs
+7) Forms
+8) PostGIS & Geoprocessing
