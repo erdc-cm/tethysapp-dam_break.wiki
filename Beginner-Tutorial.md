@@ -128,4 +128,5 @@ def home(request):
 
     return render(request, 'dam_break/home.html', context)
 ```
-Notice that there are gizmos. To learn more about gizmos, go to: http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html; and also on your local instance at http://localhost:8000/developer/gizmos.
+Notice that there are gizmos. To learn more about gizmos, go to http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html. 
+Also, on your local instance there are examples at http://localhost:8000/developer/gizmos.
