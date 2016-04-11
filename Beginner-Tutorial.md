@@ -1,6 +1,6 @@
 In this section, we will go through the steps to set up your app and some simple elements provided by Tethys Platform.
 
-####1. Creating Your App
+###1. Creating Your App
 *See http://docs.tethysplatform.org/en/latest/tutorials/getting_started/scaffold.html#create-a-new-tethys-app-project for more information.*
 
 a. Create an alias for your python virtual environment:
@@ -18,8 +18,6 @@ b. Create a new app using the following command:
 (tethys)$ cd ~/tethysdev
 (tethys)$ tethys scaffold dam_break
 ```
-b. Copy data into "data" directory
-
 c. Install the app for development:
 ```
 (tethys)$ cd tethysapp-dam_break
@@ -29,13 +27,12 @@ d. Start the development server again and browse to the new app:
 ```
 (tethys)$ tethys manage start
 ```
-e. Open the new app project in Sublime using File > Open Folder..., select the "tethysapp-dam_break", and press "Open".
+e. Create a New Directory in the app project directory (i.e.: tethysapp-dam_break) called "data" and copy the CSV files into it.
 
-2. Create a New Directory in the app project directory (i.e.: dam_break) called "data" and copy the CSV files into it.
+###2. Open in Editor
+###3. Create a Form on Your Home Page
 
-##### CREATE A FORM ON HOME PAGE ######
-
-### home.html
+a. In your templates folder, open *home.html*. Then add this code:
 ```
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
@@ -56,7 +53,8 @@ e. Open the new app project in Sublime using File > Open Folder..., select the "
   {% gizmo button submit_button %}
 {% endblock %}
 ```
-### controllers.py
+b. In your app folder, open *controllers.py*. Then add this code:
+
 ```python
 from tethys_apps.sdk.gizmos import *
 
