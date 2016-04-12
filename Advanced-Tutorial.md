@@ -44,7 +44,7 @@ Next, add the persistent store function to the bottom to store information about
 
         return stores
 ```
-#####a. Create an SQLAlchemy data model in *model.py*:
+#####b. Create an SQLAlchemy data model in *model.py*:
 Import the required libraries:
 ```python
 from sqlalchemy.ext.declarative import declarative_base
@@ -94,7 +94,7 @@ class Dam(Base):
         self.peak_duration = peak_duration
         self.falling_limb_duration = falling_limb_duration
 ```
-#####b. Create an initialization script for your database in *init_stores.py*:
+#####c. Create an initialization script for your database in *init_stores.py*:
 ```
 # Put your persistent store initializer functions in here
 from .model import engine, SessionMaker, Base, Dam
@@ -125,7 +125,7 @@ def init_dam_info_db(first_time):
         session.commit()
         session.close()
 ```
-#####c. Sync your changes with the database
+#####d. Sync your changes with the database
 ```
 (tethys)$ tethys syncstores dam_break
 ```
