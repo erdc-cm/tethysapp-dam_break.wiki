@@ -130,3 +130,31 @@ def home(request):
 ```
 Notice that there are gizmos. To learn more about gizmos, go to http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html. 
 Also, on your local instance there are examples at http://localhost:8000/developer/gizmos.
+
+###4. Create a new page for the hydrograph plot
+
+a. In your templates folder, create *hydrograph.html*. Then add this code:
+```
+{% extends "dam_break/base.html" %}
+
+{% block app_content %}
+  <h1>Flood Hydrograph</h1>
+{% endblock %}
+```
+
+b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
+```python
+def hydrograph(request):
+    """
+    Controller for the hydrograph page.
+    """
+    context = {}
+
+    return render(request, 'dam_break/hydrograph.html', context)
+```
+c. In the same dam_break folder, open *app.py*. Then add this code:
+```python
+                    UrlMap(name='hydrograph',
+                           url='dam-break/hydrograph',
+                           controller='dam_break.controllers.hydrograph'),
+```
