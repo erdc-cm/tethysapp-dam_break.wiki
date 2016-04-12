@@ -214,3 +214,5 @@ def hydrograph(request):
   {% gizmo highcharts_plot_view flood_plot %}
 {% endblock %}
 ```
+###5. Check your work
+The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/intermediate
