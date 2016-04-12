@@ -168,3 +168,5 @@ def hydrograph(request):
                            url='dam-break/hydrograph',
                            controller='dam_break.controllers.hydrograph'),
 ```
+###5. Check your work
+The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/beginner
