@@ -39,12 +39,16 @@ There are many very good editors out there and if you have your own preferred ve
 ```
 $ sudo apt-get install spyder
 ```
-#####b. Select working directory
+#####a. Start Syder:
+```
+$ spyder &
+```
+#####c. Select working directory
 Select your working directory by selecting the grey folder in the top right:
 
 ![Select working directory in Spyder](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/spyder_select_folder.png)
 
-#####c. View App Scaffold
+#####d. View App Scaffold
 You can expand the folders to see the app scaffold created:
 
 ![App scaffold](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/app_scaffold.png)
