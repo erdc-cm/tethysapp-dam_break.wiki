@@ -15,7 +15,7 @@ If you have not done so already, start the development server:
 $ t
 (tethys)$ tethys manage start
 ```
-Note: 't' is an alias. To create one, click [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Beginner-Tutorial#a-create-an-alias-for-your-python-virtual-environment)
+Note: 't' is an alias. To learn how to create one, click [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Beginner-Tutorial#a-create-an-alias-for-your-python-virtual-environment)
 ###3. Set form action to submit to hydrograph page
 
 #####a. Open *home.html*. Then add this code:
