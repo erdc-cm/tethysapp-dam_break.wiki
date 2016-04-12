@@ -3,51 +3,54 @@ In this section, we will go through the steps to set up your app and some simple
 ###1. Creating Your App
 *See http://docs.tethysplatform.org/en/latest/tutorials/getting_started/scaffold.html#create-a-new-tethys-app-project for more information.*
 
-a. Create an alias for your python virtual environment:
+#####a. Create an alias for your python virtual environment:
+To do this, first open the ~/.bashrc file.
 ```
-vim ~/.bashrc
+$ vim ~/.bashrc
 ```
-Then, at the end of the file paste:
+Then, at the end of the file paste this and save it:
 ```
 alias t='. /usr/lib/tethys/bin/activate'
 ```
+Next, close and reopen your terminal to activate it.
 
-b. Create a new app using the following command:
+#####b. Create a new app using the following command:
 ```
         $ t
 (tethys)$ cd ~/tethysdev
 (tethys)$ tethys scaffold dam_break
 ```
-c. Install the app for development:
+#####c. Install the app for development:
 ```
 (tethys)$ cd tethysapp-dam_break
 (tethys)$ python setup.py develop
 ```
-d. Start the development server again and browse to the new app:
+#####d. Start the development server again and browse to the new app:
 ```
 (tethys)$ tethys manage start
 ```
-e. Create a New Directory in the app project directory (i.e.: tethysapp-dam_break) called "data" and copy the CSV files into it.
+#####e. Create a New Directory in the app project directory (i.e.: tethysapp-dam_break) called "data" and copy the CSV files into it.
 
 ###2. Open in Editor
 There are many very good editors out there and if you have your own preferred version you can feel free to skip this part. In this tutorial we will use Spyder.
 
-To install Syder:
+#####a. Install Syder:
 ```
 $ sudo apt-get install spyder
 ```
-
-Then, select your working directory by selecting the grey folder in the top right:
+#####b. Select working directory
+Select your working directory by selecting the grey folder in the top right:
 
 ![Select working directory in Spyder](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/spyder_select_folder.png)
 
+#####c. View App Scaffold
 You can expand the folders to see the app scaffold created:
 
 ![App scaffold](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/app_scaffold.png)
 
 ###3. Create a Form on Your Home Page
 
-a. In your templates folder, open *home.html*. Then add this code:
+#####a. In your templates folder, open *home.html*. Then add this code:
 ```
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
@@ -68,7 +71,7 @@ a. In your templates folder, open *home.html*. Then add this code:
   {% gizmo button submit_button %}
 {% endblock %}
 ```
-b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
+#####b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
 ```python
 from tethys_apps.sdk.gizmos import *
 
@@ -133,7 +136,7 @@ Also, on your local instance there are examples at http://localhost:8000/develop
 
 ###4. Create a new page for the hydrograph plot
 
-a. In your templates folder, create *hydrograph.html*. Then add this code:
+#####a. In your templates folder, create *hydrograph.html*. Then add this code:
 ```
 {% extends "dam_break/base.html" %}
 
@@ -142,7 +145,7 @@ a. In your templates folder, create *hydrograph.html*. Then add this code:
 {% endblock %}
 ```
 
-b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
+#####b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
 ```python
 def hydrograph(request):
     """
@@ -152,7 +155,7 @@ def hydrograph(request):
 
     return render(request, 'dam_break/hydrograph.html', context)
 ```
-c. In the same dam_break folder, open *app.py*. Then add this code:
+#####c. In the same dam_break folder, open *app.py*. Then add this code:
 ```python
                     UrlMap(name='hydrograph',
                            url='dam-break/hydrograph',
