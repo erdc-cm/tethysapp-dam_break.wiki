@@ -18,16 +18,19 @@ For more tutorials, go here: http://docs.tethysplatform.org/en/latest/tutorials.
 1. Basic Form
 2. Custom Functions
 3. Advanced Gizmos (Map, Plot, etc ...)
-4. Url Map Revisited
-5. Template Revisited
 
-##Advanced Tutorial Topic Ideas:
+##[Advanced Tutorial:](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Advanced-Tutorial)
+1. Template Revisited
+3. Url Map Revisited
+3. Database Interactions
+4. Map Gizmo Revisited
+
+##Specialized Tutorial Topic Ideas:
 1. Job Submittal (HTCondor, TethysCompute)
 2. CKAN Interaction
 3. Geoserver/Web Map Interaction
-4. Add Python functions to use in app
-5. Javascript/AJAX
-6. Handoffs
-7. Advanced Forms
-8. PostGIS & Geoprocessing
-9. Database Interactions
+4. Javascript/AJAX
+5. Handoffs
+6. Advanced Forms
+7. PostGIS & Geoprocessing
+
