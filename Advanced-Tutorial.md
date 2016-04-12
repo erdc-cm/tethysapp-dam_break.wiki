@@ -62,10 +62,10 @@ Base = declarative_base()
 ```
 Lastly, create a class that represents the data to be stored in your database:
 ```python
-# SQLAlchemy ORM definition for the stream_gages table
+# SQLAlchemy ORM definition for the dam_info table
 class Dam(Base):
     '''
-    Example SQLAlchemy DB Model
+    SQLAlchemy Dam DB Model
     '''
     __tablename__ = 'dam'
 
@@ -73,13 +73,24 @@ class Dam(Base):
     id = Column(Integer, primary_key=True)
     latitude = Column(Float)
     longitude = Column(Float)
-    peak_flow = Column(Integer)
+    peak_flow = Column(Float)
+    time_peak = Column(Float)
+    peak_duration = Column(Float)
+    falling_limb_duration = Column(Float)
 
-    def __init__(self, latitude, longitude, peak_flow):
+    def __init__(self, latitude, 
+                 longitude, 
+                 peak_flow,
+                 time_peak,
+                 peak_duration,
+                 falling_limb_duration):
         """
-        Constructor for a gage
+        Constructor for a dam model
         """
         self.latitude = latitude
         self.longitude = longitude
         self.peak_flow = peak_flow
+        self.time_peak = time_peak
+        self.peak_duration = peak_duration
+        self.falling_limb_duration = falling_limb_duration
 ```
