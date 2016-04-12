@@ -24,4 +24,23 @@ You will also need to start the postgis docker container:
 ```
 
 ###2. Initialize database
-Database Interactions: http://docs.tethysplatform.org/en/latest/tutorials/getting_started/model.html
+To learn more about the database, click [here](Database Interactions: http://docs.tethysplatform.org/en/latest/tutorials/getting_started/model.html).
+#####a. Add persistent store to *app.py*:
+First import the persistent store at the top:
+```python
+from tethys_sdk.stores import PersistentStore
+```
+Next, add the persistent store function to the bottom to store information about dams:
+```python
+    def persistent_stores(self):
+        """
+        Add one or more persistent stores
+        """
+        stores = (PersistentStore(name='dam_info_db',
+                                  initializer='init_stores:init_dam_info_db',
+                                  spatial=True
+                ),
+        )
+
+        return stores
+```
