@@ -29,7 +29,6 @@ Next, close and reopen your terminal to activate it.
 ```
 (tethys)$ tethys manage start
 ```
-#####e. Create a New Directory in the app project directory (i.e.: tethysapp-dam_break) called "data" and copy the CSV files into it.
 
 ###2. Open in Editor
 There are many very good editors out there and if you have your own preferred version you can feel free to skip this part. In this tutorial we will use Spyder.
