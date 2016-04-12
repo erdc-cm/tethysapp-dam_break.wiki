@@ -58,9 +58,10 @@ def hydrograph(request):
 ```
 ###4. Create custom functions to generate the hydrograph and file
 
-#####a. Open *utilities.py* and add the code:
+#####a. Create *utilities.py* in the dam_break folder and add the code:
 ```python
 from datetime import datetime, timedelta
+import os
 
 def generate_flood_hydrograph(peak_flow, time_to_peak, peak_duration, falling_limb_duration):
     """
