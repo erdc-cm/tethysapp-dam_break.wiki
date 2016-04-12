@@ -39,7 +39,7 @@ There are many very good editors out there and if you have your own preferred ve
 ```
 $ sudo apt-get install spyder
 ```
-#####a. Start Syder:
+#####b. Start Syder:
 ```
 $ spyder &
 ```
