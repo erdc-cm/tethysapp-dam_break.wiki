@@ -1,0 +1,1 @@
+Database Interactions: http://docs.tethysplatform.org/en/latest/tutorials/getting_started/model.html
