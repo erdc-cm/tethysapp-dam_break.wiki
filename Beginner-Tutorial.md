@@ -56,6 +56,7 @@ You can expand the folders to see the app scaffold created:
 ###3. Create a Form on Your Home Page
 
 #####a. In your templates folder, open *home.html*. Then add this code:
+To learn more about templates, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/view.html).
 ```
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
@@ -77,6 +78,7 @@ You can expand the folders to see the app scaffold created:
 {% endblock %}
 ```
 #####b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
+To learn more about controllers, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/controller.html).
 ```python
 from tethys_apps.sdk.gizmos import *
 
@@ -137,8 +139,8 @@ def home(request):
 
     return render(request, 'dam_break/home.html', context)
 ```
-Notice that there are gizmos. To learn more about gizmos, go to http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html. 
-Also, on your local instance there are examples at http://localhost:8000/developer/gizmos.
+Notice that there are Gizmos. To learn more about Gizmos, click [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html). 
+Also, on your local instance there are examples of Gizmos at http://localhost:8000/developer/gizmos.
 
 ###4. Create a new page for the hydrograph plot
 
