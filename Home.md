@@ -14,7 +14,7 @@ The goal of this app is to get you started with some of the concepts of web deve
 1. Advanced Gizmos (Map, Plot, etc ...)
 2. Url Map Revisited - dynamic
 3. Template Revisited (for loop, variables, etc), base.html
-4. Database Interactions
+4. Basic Form
 
 ##Advanced Tutorial Topic Ideas:
 1. Job Submittal (HTCondor, TethysCompute)
@@ -23,5 +23,6 @@ The goal of this app is to get you started with some of the concepts of web deve
 4. Add Python functions to use in app
 5. Javascript/AJAX
 6. Handoffs
-7. Forms
-8) PostGIS & Geoprocessing
+7. Advanced Forms
+8. PostGIS & Geoprocessing
+9. Database Interactions
