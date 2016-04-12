@@ -200,3 +200,13 @@ def map(request):
 
     return render(request, 'dam_break/map.html', context)
 ```
+###4. Modify the base template *base.html* to add link to home and map:
+```
+...
+{% block app_navigation_items %}
+  <li class="title">App Navigation</li>
+  <li class="active"><a href="{% url 'dam_break:home' %}">Home</a></li>
+  <li><a href="{% url 'dam_break:map' %}">Map</a></li>
+{% endblock %}
+...
+```
