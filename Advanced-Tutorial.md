@@ -95,7 +95,7 @@ class Dam(Base):
         self.falling_limb_duration = falling_limb_duration
 ```
 #####c. Create an initialization script for your database in *init_stores.py*:
-```
+```python
 # Put your persistent store initializer functions in here
 from .model import engine, SessionMaker, Base, Dam
 
@@ -131,7 +131,7 @@ def init_dam_info_db(first_time):
 ```
 ###3. Load Dams into Map
 a. Modify code in *controller.py* to load in dams into map:
-```
+```python
 @login_required()
 def map(request):
     """
