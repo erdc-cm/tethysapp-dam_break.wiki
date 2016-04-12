@@ -80,6 +80,7 @@ You can expand the folders to see the app scaffold created:
 ```python
 from tethys_apps.sdk.gizmos import *
 
+@login_required()
 def home(request):
     """
     Controller for the app home page.
