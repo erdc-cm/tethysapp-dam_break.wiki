@@ -9,7 +9,13 @@ $ git clone https://github.com/erdc-cm/tethysapp-dam_break.git
 $ cd tethysapp-dam_break
 $ git checkout beginner
 ```
-###2. Set form action to submit to hydrograph page
+###2. Start development server
+If you have not done so already, start the development server:
+```
+$ t
+(tethys)$ tethys manage start
+```
+###3. Set form action to submit to hydrograph page
 
 #####a. Open *home.html*. Then add this code:
 ```
@@ -47,7 +53,7 @@ def hydrograph(request):
 
     return render(request, 'dam_break/hydrograph.html', context)
 ```
-###3. Create custom functions to generate the hydrograph and file
+###4. Create custom functions to generate the hydrograph and file
 
 #####a. Open *utilities.py* and add the code:
 ```python
@@ -153,7 +159,7 @@ def write_hydrograph_input_file(username, hydrograph):
 
             f.write(line)
 ```
-###4. Add Plot Gizmo to hydrograph page
+###5. Add Plot Gizmo to hydrograph page
 #####a. Edit *controllers.py*
 First add this to your import statements at the top:
 ```python
@@ -214,5 +220,5 @@ def hydrograph(request):
   {% gizmo highcharts_plot_view flood_plot %}
 {% endblock %}
 ```
-###5. Check your work
+###6. Check your work
 The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/intermediate
