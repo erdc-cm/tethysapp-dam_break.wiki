@@ -6,7 +6,7 @@ To install Tethys Platform, see these instructions: http://docs.tethysplatform.o
 
 For more tutorials, go here: http://docs.tethysplatform.org/en/latest/tutorials.html.
 
-##Beginner Tutorial:
+##[Beginner Tutorial:](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Beginner-Tutorial)
 
 1. Layout of App
 2. Controller-Template Interaction
