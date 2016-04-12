@@ -37,7 +37,7 @@ Next, add the persistent store function to the bottom to store information about
         Add one or more persistent stores
         """
         stores = (PersistentStore(name='dam_info_db',
-                                  initializer='init_stores:init_dam_info_db',
+                                  initializer='dam_break.init_stores.init_dam_info_db',
                                   spatial=True
                 ),
         )
@@ -60,7 +60,7 @@ engine = DamBreak.get_persistent_store_engine('dam_info_db')
 SessionMaker = sessionmaker(bind=engine)
 Base = declarative_base()
 ```
-Lastly, create a class that represents the data to be stored in your database:
+Create a class that represents the data to be stored in your database:
 ```python
 # SQLAlchemy ORM definition for the dam_info table
 class Dam(Base):
@@ -93,4 +93,35 @@ class Dam(Base):
         self.time_peak = time_peak
         self.peak_duration = peak_duration
         self.falling_limb_duration = falling_limb_duration
+```
+#####b. Create an initialization script for your database in *init_stores.py*:
+```
+# Put your persistent store initializer functions in here
+from .model import engine, SessionMaker, Base, Dam
+
+def init_dam_info_db(first_time):
+    """
+    Initialize dam info database
+    """
+    # Create tables
+    Base.metadata.create_all(engine)
+    
+    # Initial data
+    if first_time:
+        # Make session
+        session = SessionMaker()
+
+        # Dam 1
+        dam1 = Dam(latitude=40.23812952992122,
+                   longitude=-111.69585227966309,
+                   peak_flow=1000,
+                   time_peak=3,
+                   peak_duration=1,
+                   falling_limb_duration=96)
+
+
+        session.add(dam1)
+
+        session.commit()
+        session.close()
 ```
