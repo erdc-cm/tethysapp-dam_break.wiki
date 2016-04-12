@@ -29,6 +29,8 @@ Next, close and reopen your terminal to activate it.
 ```
 (tethys)$ tethys manage start
 ```
+Then, open the app in your browser: 
+http://localhost:8000/apps/dam_break.
 
 ###2. Open in Editor
 There are many very good editors out there and if you have your own preferred version you can feel free to skip this part. In this tutorial we will use Spyder.
