@@ -151,7 +151,7 @@ from .utilities import generate_flood_hydrograph, write_hydrograph_input_file
 ```
 Then add this code to the end of the hydrograph function:
 ```python
-
+@login_required()
 def hydrograph(request):
     """
     Controller for the hydrograph page.
