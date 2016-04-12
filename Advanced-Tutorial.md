@@ -112,8 +112,8 @@ def init_dam_info_db(first_time):
         session = SessionMaker()
 
         # Dam 1
-        dam1 = Dam(latitude=40.23812952992122,
-                   longitude=-111.69585227966309,
+        dam1 = Dam(latitude=40.406624,
+                   longitude=-111.529133,
                    peak_flow=1000,
                    time_peak=3,
                    peak_duration=1,
