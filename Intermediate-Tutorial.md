@@ -224,5 +224,49 @@ def hydrograph(request):
   {% gizmo highcharts_plot_view flood_plot %}
 {% endblock %}
 ```
-###6. Check your work
+###6. Add Map
+#####a. Create *map.html* in the templates folder and add:
+```
+{% extends "dam_break/base.html" %}
+{% load tethys_gizmos %}
+
+{% block app_content %}
+  <h1>Flood Extent</h1>
+  {% gizmo map_view map_options %}
+{% endblock %}
+```
+#####b. Add a map function to *controllers.py* and add:
+```python
+@login_required()
+def map(request):
+    """
+    Controller to handle map page.
+    """
+
+    # Define the map view
+    initial_view = MVView(
+        projection='EPSG:4326',
+        center=[-111.6390, 40.25715],
+        zoom=12
+    )
+
+    map_options = MapView(height='475px',
+                          width='100%',
+                          layers=[],
+                          legend=True,
+                          view=initial_view
+    )
+
+    context = {'map_options': map_options}
+    
+    return render(request, 'dam_break/map.html', context)
+```
+#####c. Add a map url to *app.py*:
+```python
+                    UrlMap(name='map',
+                           url='dam-break/map',
+                           controller='dam_break.controllers.map'),
+```
+
+###7. Check your work
 The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/intermediate
