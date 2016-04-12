@@ -2,6 +2,10 @@ Welcome to the tethysapp-dam_break wiki!
 
 The goal of this app is to get you started with some of the concepts of web development inside of Tethys Platform. The tutorial is broken up into separate parts to help introduce the material.
 
+To install Tethys Platform, see these instructions: http://docs.tethysplatform.org/en/latest/installation.html.
+
+For more tutorials, go here: http://docs.tethysplatform.org/en/latest/tutorials.html.
+
 ##Beginner Tutorial:
 
 1. Layout of App
