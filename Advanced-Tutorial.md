@@ -44,3 +44,42 @@ Next, add the persistent store function to the bottom to store information about
 
         return stores
 ```
+#####a. Create an SQLAlchemy data model in *model.py*:
+Import the required libraries:
+```python
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy import Column, Integer, Float
+from sqlalchemy.orm import sessionmaker
+
+from .app import DamBreak
+```
+Then add information about your database created in step a.
+```
+# DB Engine, sessionmaker and base
+engine = DamBreak.get_persistent_store_engine('dam_info_db')
+SessionMaker = sessionmaker(bind=engine)
+Base = declarative_base()
+```
+Lastly, create a class that represents the data to be stored in your database:
+```python
+# SQLAlchemy ORM definition for the stream_gages table
+class Dam(Base):
+    '''
+    Example SQLAlchemy DB Model
+    '''
+    __tablename__ = 'dam'
+
+    # Columns
+    id = Column(Integer, primary_key=True)
+    latitude = Column(Float)
+    longitude = Column(Float)
+    peak_flow = Column(Integer)
+
+    def __init__(self, latitude, longitude, peak_flow):
+        """
+        Constructor for a gage
+        """
+        self.latitude = latitude
+        self.longitude = longitude
+        self.peak_flow = peak_flow
+```
