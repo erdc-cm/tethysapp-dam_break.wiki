@@ -25,7 +25,7 @@ For more tutorials, go here: http://docs.tethysplatform.org/en/latest/tutorials.
 3. Database Interactions
 4. Map Gizmo Revisited
 
-##Specialized Tutorial Topic Ideas:
+##Master Tutorial Topic Ideas:
 1. Job Submittal (HTCondor, TethysCompute)
 2. CKAN Interaction
 3. Geoserver/Web Map Interaction
