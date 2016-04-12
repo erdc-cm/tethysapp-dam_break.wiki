@@ -13,12 +13,13 @@ For more tutorials, go here: http://docs.tethysplatform.org/en/latest/tutorials.
 3. Simple GIzmos (Buttons, Sliders, etc...)
 4. Url Maps
 
-##Intermediate Tutorial:
+##[Intermediate Tutorial:](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Intermediate-Tutorial)
 
-1. Advanced Gizmos (Map, Plot, etc ...)
-2. Url Map Revisited - dynamic
-3. Template Revisited (for loop, variables, etc), base.html
-4. Basic Form
+1. Basic Form
+2. Custom Functions
+3. Advanced Gizmos (Map, Plot, etc ...)
+4. Url Map Revisited
+5. Template Revisited
 
 ##Advanced Tutorial Topic Ideas:
 1. Job Submittal (HTCondor, TethysCompute)
