@@ -19,9 +19,9 @@ If you have not done so already, start the development server:
 (tethys)$ tethys manage start
 ```
 
-###3. Set form action to submit to hydrograph page
+###3. Create form to submit to hydrograph page
 
-#####a. Open *home.html*. Then add this code:
+#####a. Open *home.html*. Then set form action to submit to hydrograph page as shown:
 ```
 ...
 {% block app_content %}
@@ -33,7 +33,6 @@ If you have not done so already, start the development server:
 {% endblock %}
 ...
 ```
-
 #####b. Open *controllers.py*. Then change the hydrograph function code to:
 ```python
 @login_required()
