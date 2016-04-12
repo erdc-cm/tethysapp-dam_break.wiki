@@ -151,8 +151,9 @@ Also, on your local instance there are examples at http://localhost:8000/develop
 {% endblock %}
 ```
 
-#####b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
+#####b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code under the *home* function:
 ```python
+@login_required()
 def hydrograph(request):
     """
     Controller for the hydrograph page.
