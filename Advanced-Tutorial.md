@@ -125,3 +125,7 @@ def init_dam_info_db(first_time):
         session.commit()
         session.close()
 ```
+#####c. Sync your changes with the database
+```
+(tethys)$ tethys syncstores dam_break
+```
