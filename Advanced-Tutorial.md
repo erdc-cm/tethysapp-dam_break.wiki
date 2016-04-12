@@ -24,7 +24,7 @@ You will also need to start the postgis docker container:
 ```
 
 ###2. Initialize database
-To learn more about the database, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/model.html).
+To learn more about using databases in tethys platform, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/model.html).
 #####a. Add persistent store to *app.py*:
 First import the persistent store at the top:
 ```python
