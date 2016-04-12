@@ -165,6 +165,7 @@ def hydrograph(request):
     return render(request, 'dam_break/hydrograph.html', context)
 ```
 #####c. In the same dam_break folder, open *app.py*. Then add this code:
+To learn more about URL mapping, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/url_mapping.html).
 ```python
                     UrlMap(name='hydrograph',
                            url='dam-break/hydrograph',
