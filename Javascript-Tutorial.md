@@ -1,4 +1,33 @@
-#####c. Modify map function in *controllers.py* to make layer selectable:
+In this section, we will demonstrate advanced elements provided by Tethys Platform.
+###1. Start from Advanced Tutorial
+If you have not completed the advanced tutorial, you can do so [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Advanced-Tutorial).
+
+If you want to skip to the advanced section or use the solution to continue:
+```
+$ cd tethysdev
+$ git clone https://github.com/erdc-cm/tethysapp-dam_break.git
+$ cd tethysapp-dam_break
+$ git checkout advanced
+$ t
+(tethys)$ python setup.py develop
+(tethys)$ tethys syncstores dam_break
+```
+Note: 't' is an alias. To learn how to create one, click [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Beginner-Tutorial#a-create-an-alias-for-your-python-virtual-environment).
+
+###2. Start development server
+If you have not done so already, start the development server:
+```
+(tethys)$ tethys manage start
+```
+You will also need to start the postgis docker container:
+```
+(tethys)$ tethys docker init -c postgis
+```
+###3. Web browser console
+More info here
+
+###4. Selecting Layers On Map:
+#####a. Modify map function in *controllers.py* to make layer selectable:
 ```
 ...
     geojson_layer = MVLayer(source='GeoJSON',
@@ -8,7 +37,7 @@
                             feature_selection=True)
 ... 
 ```
-#####d. Create *map.js* in public/js and add:
+#####b. Create *map.js* in public/js and add:
 ```javascript
 $(function() {
     m_select_interaction = TETHYS_MAP_VIEW.getSelectInteraction();
@@ -25,4 +54,4 @@ $(function() {
     });
 });
 ```
-#####e. You should see the data logged in your browsers console.
+#####c. You should see the data logged in your browsers console.
