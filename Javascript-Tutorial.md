@@ -68,6 +68,8 @@ First, you need to load staticfiles at the top:
 ```html
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
+{% load staticfiles %}
+...
 ```
 Then at the end, load in your script:
 ```html
