@@ -20,12 +20,12 @@ Next, close and reopen your terminal to activate it.
 (tethys)$ cd ~/tethysdev
 (tethys)$ tethys scaffold dam_break
 ```
-#####c. Install the app for development:
+#####d. Install the app for development:
 ```
 (tethys)$ cd tethysapp-dam_break
 (tethys)$ python setup.py develop
 ```
-#####d. Start the development server again and browse to the new app:
+#####e. Start the development server again and browse to the new app:
 ```
 (tethys)$ tethys manage start
 ```
@@ -52,8 +52,14 @@ Select your working directory by selecting the grey folder in the top right:
 You can expand the folders to see the app scaffold created:
 
 ![App scaffold](https://github.com/erdc-cm/tethysapp-dam_break/blob/master/img/app_scaffold.png)
-
-###3. Create a Form on Your Home Page
+###3. Add app description
+Open *app.py* in the main folder (tethysapp/dam_break) and change your app description.
+```python
+...
+    description = 'This app is for demonstrating how to use Tethys Platform.'
+...
+```
+###4. Create a Form on Your Home Page
 
 #####a. In your templates folder, open *home.html*. Then add this code:
 To learn more about templates, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/view.html).
@@ -142,7 +148,7 @@ def home(request):
 Notice that there are Gizmos. To learn more about Gizmos, click [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos.html). 
 Also, on your local instance there are examples of Gizmos at http://localhost:8000/developer/gizmos.
 
-###4. Create a new page for the hydrograph plot
+###5. Create a new page for the hydrograph plot
 
 #####a. In your templates folder, create *hydrograph.html*. Then add this code:
 ```html
@@ -171,5 +177,5 @@ To learn more about URL mapping, click [here](http://docs.tethysplatform.org/en/
                            url='dam-break/hydrograph',
                            controller='dam_break.controllers.hydrograph'),
 ```
-###5. Check your work
+###6. Check your work
 The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/beginner
