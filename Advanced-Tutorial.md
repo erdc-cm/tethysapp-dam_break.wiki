@@ -1,4 +1,4 @@
-In this section, we will demonstrate advanced elements provided by Tethys Platform.
+In this section we will demonstrate advanced elements provided by Tethys Platform.
 ###1. Start from Intermediate Tutorial
 If you have not completed the intermediate tutorial, you can do so [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Intermediate-Tutorial).
 
