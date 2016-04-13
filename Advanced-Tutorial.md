@@ -206,7 +206,7 @@ def map(request):
 
     return render(request, 'dam_break/map.html', context)
 ```
-###4. Modify the base template *base.html* to add link to home and map:
+###5. Modify the base template *base.html* to add link to home and map:
 ```
 ...
 {% block app_navigation_items %}
@@ -216,7 +216,7 @@ def map(request):
 {% endblock %}
 ...
 ```
-###5. Add another dam:
+###6. Add another dam:
 #####a. Modify *init_stores.py* and add this:
 ```python
 ...
@@ -240,3 +240,7 @@ def map(request):
 (tethys)$ tethys syncstores dam_break -r
 (tethys)$ tethys manage start
 ``` 
+###7. Load Information Into Table
+Code will be added
+###8. Check your work
+The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/advanced
