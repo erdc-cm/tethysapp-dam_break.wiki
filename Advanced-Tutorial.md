@@ -216,7 +216,7 @@ def map(request):
 {% endblock %}
 ...
 ```
-###4. Add another dam & make layer selectable:
+###4. Add another dam:
 #####a. Modify *init_stores.py* and add this:
 ```python
 ...
