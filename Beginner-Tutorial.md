@@ -86,6 +86,8 @@ To learn more about templates, click [here](http://docs.tethysplatform.org/en/la
 #####b. Back two directories in the dam_break folder, open *controllers.py*. Then add this code:
 To learn more about controllers, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/controller.html).
 ```python
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 from tethys_sdk.gizmos import *
 
 @login_required()
