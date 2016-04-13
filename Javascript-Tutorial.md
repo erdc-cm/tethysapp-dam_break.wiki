@@ -43,7 +43,8 @@ There are many other browsers and modern versions usually have developer tools.
                             feature_selection=True)
 ... 
 ```
-#####b. Create *map.js* in public/js and add:
+#####b. Create *map.js* in public/js
+Add this to your script:
 ```javascript
 $(function() {
     m_select_interaction = TETHYS_MAP_VIEW.getSelectInteraction();
@@ -60,4 +61,21 @@ $(function() {
     });
 });
 ```
-#####c. You should see the data logged in your browsers console.
+Note: This uses OpenLayers 3. Check [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos/map_view.html#javascript-api) to find out the current version. It should have a link to the Openlayers API.
+
+#####c. Load script into *map.html*
+First, you need to load staticfiles at the top:
+```html
+{% extends "dam_break/base.html" %}
+{% load tethys_gizmos %}
+```
+Then at the end, load in your script:
+```html
+...
+{% block scripts %}
+  {{ block.super }}
+  <script src="{% static 'dam_break/js/map.js' %}" type="text/javascript"></script>
+{% endblock %}
+```
+#####d. Check your browser console.
+Go to http://localhost:8000/apps/dam_break/map and then open your console. You should see data there.
