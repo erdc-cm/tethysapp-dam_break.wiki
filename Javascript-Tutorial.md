@@ -1,4 +1,4 @@
-In this section, we will demonstrate advanced elements provided by Tethys Platform.
+In this section, we will demonstrate master javascript elements provided by Tethys Platform.
 ###1. Start from Advanced Tutorial
 If you have not completed the advanced tutorial, you can do so [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Advanced-Tutorial).
 
