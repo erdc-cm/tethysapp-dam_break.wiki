@@ -231,7 +231,19 @@ var MAP_DAM_BREAK = (function() {
     }); //document ready
 }()); // End of package wrapper 
 ```
-#####f. Reload page
+#####f. Add Highcarts JS to *map.html*
+Tethys Platform handles all of the JavaScript libraries for you. However, when using AJAX, you have
+to do some of the loading yourself.
+```
+...
+{% block scripts %}
+  {{ block.super }}
+  <script src="/static/tethys_gizmos/vendor/highcharts/js/highcharts.js" type="text/javascript"></script>
+  <script src="/static/tethys_gizmos/vendor/highcharts/js/highcharts-more.js" type="text/javascript"></script>
+  <script src="{% static 'dam_break/js/map.js' %}" type="text/javascript"></script>
+{% endblock %}
+```
+#####g. Reload page
 You need to do a *hard* refresh (ctrl+r for windows/linux; command+r for mac) to reload the javascript.
 
 Next, click on a dam and see the window pop up.
