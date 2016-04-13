@@ -234,7 +234,7 @@ var MAP_DAM_BREAK = (function() {
 #####f. Add Highcarts JS to *map.html*
 Tethys Platform handles all of the JavaScript libraries for you. However, when using AJAX, you have
 to do some of the loading yourself.
-```
+```html
 ...
 {% block scripts %}
   {{ block.super }}
