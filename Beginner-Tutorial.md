@@ -57,7 +57,7 @@ You can expand the folders to see the app scaffold created:
 
 #####a. In your templates folder, open *home.html*. Then add this code:
 To learn more about templates, click [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/view.html).
-```
+```html
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
 
@@ -145,7 +145,7 @@ Also, on your local instance there are examples of Gizmos at http://localhost:80
 ###4. Create a new page for the hydrograph plot
 
 #####a. In your templates folder, create *hydrograph.html*. Then add this code:
-```
+```html
 {% extends "dam_break/base.html" %}
 
 {% block app_content %}
