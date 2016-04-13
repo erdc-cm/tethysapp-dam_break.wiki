@@ -80,4 +80,5 @@ Then at the end, load in your script:
 {% endblock %}
 ```
 #####d. Check your browser console.
-Go to http://localhost:8000/apps/dam_break/map and then open your console. You should see data there.
+Go to http://localhost:8000/apps/dam_break/map and then open your console. 
+Click on a dam and you should see data pop up.
