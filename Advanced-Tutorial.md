@@ -131,6 +131,7 @@ def init_dam_info_db(first_time):
 ```
 ###4. Load Dams into Map
 a. Modify code in *controller.py* to load in dams into map:
+More information about the Map View can be found [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos/map_view.html).
 ```python
 @login_required()
 def map(request):
@@ -268,6 +269,7 @@ def table(request):
     return rendered_page
 ```
 #####b. Create *table.html* in the templates folder
+More information about the advanced templates can be found [here](http://docs.tethysplatform.org/en/latest/tutorials/getting_started/url_variables.html#modify-the-template).
 ```html
 {% extends "dam_break/base.html" %}
 
