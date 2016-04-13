@@ -130,8 +130,10 @@ def init_dam_info_db(first_time):
 (tethys)$ tethys syncstores dam_break
 ```
 ###4. Load Dams into Map
-a. Modify code in *controller.py* to load in dams into map:
+#####a. Modify code in *controller.py* to load in dams into map
+
 More information about the Map View can be found [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos/map_view.html).
+
 ```python
 @login_required()
 def map(request):
