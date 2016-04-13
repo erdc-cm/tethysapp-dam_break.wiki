@@ -22,7 +22,7 @@ If you have not done so already, start the development server:
 ###3. Create form to submit to hydrograph page
 
 #####a. Open *home.html*. Then set form action to submit to hydrograph page as shown:
-```
+```html
 ...
 {% block app_content %}
   <h1>Generate Flood Hydrograph</h1>
@@ -216,7 +216,7 @@ def hydrograph(request):
     return render(request, 'dam_break/hydrograph.html', context)
 ```
 #####a. Open *hydrograph.html* and change the code to add the plot gizmo as shown:
-```
+```html
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
 
@@ -226,7 +226,7 @@ def hydrograph(request):
 ```
 ###6. Add Map
 #####a. Create *map.html* in the templates folder and add:
-```
+```html
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
 
