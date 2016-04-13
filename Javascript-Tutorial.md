@@ -33,7 +33,7 @@ Here are examples you can look at:
 There are many other browsers and modern versions usually have developer tools.
 
 ###4. Selecting Layers On Map:
-#####a. Modify map function in *controllers.py* to make layer selectable:
+#####a. Modify map function in *controllers.py* to make the layer selectable:
 ```
 ...
     geojson_layer = MVLayer(source='GeoJSON',
