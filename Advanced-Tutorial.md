@@ -166,6 +166,9 @@ def map(request):
 
         features.append(dam_feature)
 
+    #make sure you close the session
+    session.close()
+
     geojson_gages = {
       'type': 'FeatureCollection',
       'crs': {
