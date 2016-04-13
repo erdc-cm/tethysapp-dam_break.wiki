@@ -81,4 +81,153 @@ Then at the end, load in your script:
 ```
 #####d. Check your browser console.
 Go to http://localhost:8000/apps/dam_break/map and then open your console. 
-Click on a dam and you should see data pop up.
+Click on a dam and you should see data appear in the console.
+
+###4. Perform AJAX calls on feature selection
+Let's make this interesting and go into AJAX.
+#####a. Create controller in *controllers.py* for AJAX call
+```python
+@login_required()
+def hydrograph_ajax(request):
+    """
+    Controller for the hydrograph ajax request.
+    """
+    # Default Values
+    peak_flow = 800.0
+    time_to_peak = 6
+    peak_duration = 6
+    falling_limb_duration = 24
+
+    if request.GET:
+        peak_flow = float(request.GET['peak_flow'])
+        time_to_peak = int(request.GET['time_to_peak'])
+        peak_duration = int(request.GET['peak_duration'])
+        falling_limb_duration = int(request.GET['falling_limb_duration'])
+
+    # Generate hydrograph
+    hydrograph = generate_flood_hydrograph(
+        peak_flow=peak_flow, 
+        time_to_peak=time_to_peak, 
+        peak_duration=peak_duration, 
+        falling_limb_duration=falling_limb_duration
+    )
+
+    # Configure the Hydrograph Plot View
+    flood_hydrograph_plot = HighChartsTimeSeries(
+            title='Flood Hydrograph',
+            y_axis_title='Flow',
+            y_axis_units='cms',
+            series=[
+               {
+                   'name': 'Flood Hydrograph',
+                   'color': '#0066ff',
+                   'data': hydrograph
+               },
+            ]
+    )
+
+    flood_plot = PlotView(
+        highcharts_object=flood_hydrograph_plot,
+        width='500px',
+        height='500px'
+    )
+
+    context = {'flood_plot': flood_plot}
+
+    return render(request, 'dam_break/hydrograph_ajax.html', context)
+```
+#####b. Create html page for chart in templates called *hydrograph_ajax.html*
+```html
+{% load tethys_gizmos %}
+
+{% gizmo highcharts_plot_view flood_plot %}
+```
+#####c. Add modal to map controller in *controllers.py* to put plot into
+```python
+...
+    hydrograph_box = MessageBox(name='hydrograph_modal',
+                                title='Flood Hydrograph',
+                                message='Loading ...')
+                            
+    # Pass variables to the template via the context dictionary
+    context = {'map_options': map_options,
+               'hydrograph_box': hydrograph_box}
+...
+```
+#####d. Add url to ajax function in *app.py*
+```python
+...
+                    UrlMap(name='hydrograph_ajax',
+                           url='dam-break/map/hydrograph',
+                           controller='dam_break.controllers.hydrograph_ajax'),
+...
+```
+#####e. Replace script in *map.js*
+```javascript
+/*****************************************************************************
+ *                      LIBRARY WRAPPER
+ *****************************************************************************/
+
+var MAP_DAM_BREAK = (function() {
+    // Wrap the library in a package function
+    "use strict"; // And enable strict mode for this library
+    
+    /************************************************************************
+    *                      MODULE LEVEL / GLOBAL VARIABLES
+    *************************************************************************/
+    var m_select_interaction, m_selected_feature;
+
+    /************************************************************************
+     *                    PRIVATE FUNCTION DECLARATIONS
+     *************************************************************************/
+    var getModalHTML;
+
+
+    /************************************************************************
+     *                    PRIVATE FUNCTION IMPLEMENTATIONS
+     *************************************************************************/
+    getModalHTML = function() {
+        $.ajax({
+            url: 'hydrograph',
+            method: 'GET',
+            data: {
+                'peak_flow': m_selected_feature.get('peak_flow'),
+                'time_to_peak': m_selected_feature.get('time_peak'),
+                'peak_duration': m_selected_feature.get('peak_duration'),
+                'falling_limb_duration': m_selected_feature.get('falling_limb_duration'),
+            },
+            success: function(data) {
+                // add plot data to modal
+                $("#hydrograph_modal").find('.modal-body').html(data);
+                // display modal
+                $('#hydrograph_modal').modal('show');    
+                // Get string from data-json attribute of element
+                var json_string = $('.highcharts-plot').attr('data-json');
+                //convert to highcharts plot
+                $('.highcharts-plot').highcharts(JSON.parse(json_string));
+            }
+        });
+    };
+
+    /************************************************************************
+    *                  INITIALIZATION / CONSTRUCTOR
+    *************************************************************************/
+    
+    $(function() {
+        m_select_interaction = TETHYS_MAP_VIEW.getSelectInteraction();
+
+        //when selected, call function to make hydrograph
+        m_select_interaction.getFeatures().on('change:length', function(e) {
+            if (e.target.getArray().length > 0) {
+                // this means there is at least 1 feature selected
+                m_selected_feature = e.target.item(0); // 1st feature in Collection
+                getModalHTML();
+            }
+        });
+
+        $('#hydrograph_modal').on('hidden.bs.modal', function () {
+            m_select_interaction.getFeatures().clear(); //clear selection on close
+        });
+    }); //document ready
+}()); // End of package wrapper 
+```
