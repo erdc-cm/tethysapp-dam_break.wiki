@@ -83,7 +83,7 @@ Then at the end, load in your script:
 Go to http://localhost:8000/apps/dam_break/map and then open your console. 
 Click on a dam and you should see data appear in the console.
 
-###4. Perform AJAX calls on feature selection
+###5. Perform AJAX calls on feature selection
 Let's make this interesting and go into AJAX.
 #####a. Create controller in *controllers.py* for AJAX call
 ```python
@@ -231,3 +231,10 @@ var MAP_DAM_BREAK = (function() {
     }); //document ready
 }()); // End of package wrapper 
 ```
+#####f. Reload page
+You need to do a *hard* refresh (ctrl+r for windows/linux; command+r for mac) to reload the javascript.
+
+Next, click on a dam and see the window pop up.
+
+###6. Check your work
+The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/masterjs
