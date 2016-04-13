@@ -241,6 +241,85 @@ def map(request):
 (tethys)$ tethys manage start
 ``` 
 ###7. Load Information Into Table
-Code will be added
-###8. Check your work
+#####a. Add table function to *controllers.py*
+```
+@login_required()
+def table(request):
+    """
+    Controller to handle table page.
+    """
+    # Create a session
+    session = SessionMaker()
+
+    # Query DB for dam objects
+    dams = session.query(Dam).all()
+
+    # Pass variables to the template via the context dictionary
+    context = {'dams': dams}
+    
+    rendered_page = render(request, 'dam_break/table.html', context)
+    
+    #make sure you close the session before exiting
+    session.close()
+    
+    return rendered_page
+```
+#####b. Create *table.html* in the templates folder
+```html
+{% extends "dam_break/base.html" %}
+
+{% block app_content %}
+  <h1>Table of Dams</h1>
+  <table class='table table-striped'>
+  <tr>
+    <th>ID</th>
+    <th>Peak Flow</th>
+    <th>Time to Peak</th>
+    <th>Peak Duration</th>
+    <th>Falling Limb Duration</th>
+  </tr>
+
+  {% for dam in dams %}
+  <tr id='{{ dam.id }}'>
+      <td style="vertical-align: middle;">{{ dam.id }}</td>
+      <td style="vertical-align: middle;">{{ dam.peak_flow }}</td>
+      <td style="vertical-align: middle;">{{ dam.time_peak }}</td>
+      <td style="vertical-align: middle;">{{ dam.peak_duration }}</td>
+      <td style="vertical-align: middle;">{{ dam.falling_limb_duration }}</td>
+  </tr>
+  {% endfor %}
+  </table>
+{% endblock %}
+```
+#####c. Add url in *app.py*
+```python
+...
+                    UrlMap(name='table',
+                           url='dam-break/table',
+                           controller='dam_break.controllers.table'),
+...
+```
+#####d. Add link to page in *base.html*
+```html
+...
+  <li><a href="{% url 'dam_break:map' %}">Map</a></li>
+  <li><a href="{% url 'dam_break:table' %}">Table</a></li>
+{% endblock %}
+...
+```
+#####e. Click on the link in your navigation page and see if it worked.
+
+###8. Make active link change based on page
+Modify *base.html*:
+```html
+...
+{% block app_navigation_items %}
+  <li class="title">App Navigation</li>
+  <li {% if request.path == "/apps/dam-break/" %} class="active" {% endif %}><a href="{% url 'dam_break:home' %}">Home</a></li>
+  <li {% if 'map' in request.path %} class="active" {% endif %}><a href="{% url 'dam_break:map' %}">Map</a></li>
+  <li {% if 'table' in request.path %} class="active" {% endif %}><a href="{% url 'dam_break:table' %}">Table</a></li>
+{% endblock %}
+...
+```
+###9. Check your work
 The solution to this tutorial is located here: https://github.com/erdc-cm/tethysapp-dam_break/tree/advanced
