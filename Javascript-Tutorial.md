@@ -23,8 +23,14 @@ You will also need to start the postgis docker container:
 ```
 (tethys)$ tethys docker init -c postgis
 ```
-###3. Web browser console
-More info here
+###3. Web browser developer tools
+Most browsers now have web developer consoles where you can see your code and interact with it.
+Here are examples you can look at:
+
+1. Firefox - https://developer.mozilla.org/en-US/Learn/Common_questions/What_are_browser_developer_tools
+2. Chrome - https://developer.chrome.com/devtools
+
+There are many other browsers and modern versions usually have developer tools.
 
 ###4. Selecting Layers On Map:
 #####a. Modify map function in *controllers.py* to make layer selectable:
