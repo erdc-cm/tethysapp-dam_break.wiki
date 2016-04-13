@@ -29,7 +29,7 @@ For more tutorials, go here: http://docs.tethysplatform.org/en/latest/tutorials.
 1. Job Submittal (HTCondor, TethysCompute)
 2. CKAN Interaction
 3. Geoserver/Web Map Interaction
-4. Javascript/AJAX
+4. [Javascript/AJAX](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Javascript-Tutorial)
 5. Handoffs
 6. Advanced Forms
 7. PostGIS & Geoprocessing
