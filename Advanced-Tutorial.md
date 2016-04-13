@@ -207,7 +207,7 @@ def map(request):
     return render(request, 'dam_break/map.html', context)
 ```
 ###5. Modify the base template *base.html* to add link to home and map:
-```
+```html
 ...
 {% block app_navigation_items %}
   <li class="title">App Navigation</li>
@@ -242,7 +242,7 @@ def map(request):
 ``` 
 ###7. Load Information Into Table
 #####a. Add table function to *controllers.py*
-```
+```python
 @login_required()
 def table(request):
     """
