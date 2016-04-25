@@ -197,10 +197,8 @@ var MAP_DAM_BREAK = (function() {
                 $("#hydrograph_modal").find('.modal-body').html(data);
                 // display modal
                 $('#hydrograph_modal').modal('show');    
-                // Get string from data-json attribute of element
-                var json_string = $('.highcharts-plot').attr('data-json');
-                //convert to highcharts plot
-                $('.highcharts-plot').highcharts(JSON.parse(json_string));
+                //Initialize Plot
+                TETHYS_PLOT_VIEW.initHighChartsPlot($('.highcharts-plot'));
             }
         });
     };
@@ -236,6 +234,7 @@ to do some of the loading yourself.
   {{ block.super }}
   <script src="/static/tethys_gizmos/vendor/highcharts/js/highcharts.js" type="text/javascript"></script>
   <script src="/static/tethys_gizmos/vendor/highcharts/js/highcharts-more.js" type="text/javascript"></script>
+  <script src="/static/tethys_gizmos/js/plot_view.js" type="text/javascript"></script>
   <script src="{% static 'dam_break/js/map.js' %}" type="text/javascript"></script>
 {% endblock %}
 ```
