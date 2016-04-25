@@ -1,4 +1,14 @@
 In this section we will demonstrate master javascript elements provided by Tethys Platform.
+###0. Get the ERDC-CM version of Tethys Platform
+Until the changes are merged in the master version of Tethys Platform, this tutorial only works if you get the ERDC-CM version.
+```
+$ rm -rf /usr/lib/tethys/src
+$ git clone https://github.com/erdc-cm/tethys /usr/lib/tethys/src
+$ pip install --upgrade -r /usr/lib/tethys/src/requirements.txt
+$ python /usr/lib/tethys/src/setup.py develop
+$ deactivate
+$ t
+```
 ###1. Start from Advanced Tutorial
 If you have not completed the advanced tutorial, you can do so [here](https://github.com/erdc-cm/tethysapp-dam_break/wiki/Advanced-Tutorial).
 
