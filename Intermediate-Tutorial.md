@@ -193,6 +193,7 @@ def hydrograph(request):
 
     # Configure the Hydrograph Plot View
     flood_plot = TimeSeries(
+        engine='highcharts',
         title='Flood Hydrograph',
         y_axis_title='Flow',
         y_axis_units='cms',
@@ -217,7 +218,7 @@ def hydrograph(request):
 {% load tethys_gizmos %}
 
 {% block app_content %}
-  {% gizmo highcharts_plot_view flood_plot %}
+  {% gizmo plot_view flood_plot %}
 {% endblock %}
 ```
 ###6. Add Map
