@@ -135,6 +135,8 @@ def init_dam_info_db(first_time):
 More information about the Map View can be found [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos/map_view.html).
 
 ```python
+from .model import engine, SessionMaker, Base, Dam
+
 @login_required()
 def map(request):
     """
@@ -158,7 +160,7 @@ def map(request):
           'geometry': {
             'type': 'Point',
             'coordinates': [dam.longitude, dam.latitude]
-          }
+          },
           'properties': {
               'peak_flow' : dam.peak_flow,
               'time_peak' : dam.time_peak,
