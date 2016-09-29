@@ -73,17 +73,19 @@ $(function() {
 ```
 Note: This uses OpenLayers 3. Check [here](http://docs.tethysplatform.org/en/latest/tethys_sdk/gizmos/map_view.html#javascript-api) to find out the current version. It should have a link to the Openlayers API.
 
-#####c. Load script into *map.html*
+#####c. Load script and message box into *map.html*
 First, you need to load staticfiles at the top:
 ```html
 {% extends "dam_break/base.html" %}
 {% load tethys_gizmos %}
 {% load staticfiles %}
-...
-```
-Then at the end, load in your script:
-```html
-...
+
+{% block app_content %}
+  <h1>Dam Locations</h1>
+  {% gizmo map_view map_options %}
+  {% gizmo message_box hydrograph_box %}
+{% endblock %}
+
 {% block scripts %}
   {{ block.super }}
   <script src="{% static 'dam_break/js/map.js' %}" type="text/javascript"></script>
